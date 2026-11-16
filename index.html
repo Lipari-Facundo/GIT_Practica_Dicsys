@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git — Control de versiones</title>
+  <style>
+    :root {
+      --git-orange: #f05032;
+      --git-dark: #24292f;
+      --git-ink: #17202b;
+      --git-muted: #667085;
+      --git-bg: #f5f7fa;
+      --git-card: #ffffff;
+      --git-border: #e5e9ef;
+      --git-green: #238636;
+      --git-blue: #0969da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--git-ink);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(240,80,50,.12), transparent 25rem),
+        var(--git-bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      background: var(--git-dark);
+      color: white;
+      padding: 18px max(24px, calc((100% - 1120px)/2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 4px solid var(--git-orange);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: .2px; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      background: var(--git-orange); border-radius: 10px; font-size: 23px;
+      transform: rotate(0deg);
+    }
+    .top-label { color: #c9d1d9; font-size: 13px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 54px 24px 64px; }
+    .eyebrow {
+      color: var(--git-orange); text-transform: uppercase; font-size: 12px;
+      letter-spacing: 2px; font-weight: 800; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; margin: 0; letter-spacing: -2px; }
+    .intro { max-width: 650px; color: var(--git-muted); font-size: 17px; line-height: 1.7; margin: 18px 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 42px; }
+    .button {
+      display: inline-flex; align-items: center; gap: 9px; border: 0;
+      border-radius: 9px; padding: 12px 17px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; transition: transform .18s, box-shadow .18s;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #17202b20; }
+    .primary { background: var(--git-orange); color: white; }
+    .secondary { background: white; color: var(--git-dark); border: 1px solid var(--git-border); }
+    .grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 20px; }
+    .card {
+      background: var(--git-card); border: 1px solid var(--git-border);
+      border-radius: 16px; padding: 24px; box-shadow: 0 8px 30px rgba(25,35,45,.045);
+    }
+    .card h2 { font-size: 18px; margin: 0 0 20px; }
+    .card-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .pill { font-size: 11px; font-weight: 800; color: var(--git-green); background: #dafbe1; padding: 6px 9px; border-radius: 999px; }
+    .branch {
+      display: flex; align-items: center; gap: 10px; padding: 12px 13px;
+      background: #f6f8fa; border: 1px solid var(--git-border); border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+    }
+    .branch strong { color: var(--git-blue); }
+    .commit-list { margin-top: 18px; }
+    .commit { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; padding: 13px 0; border-bottom: 1px solid #eef0f3; align-items: start; }
+    .commit:last-child { border-bottom: 0; }
+    .dot { width: 11px; height: 11px; border: 3px solid var(--git-orange); border-radius: 50%; margin: 4px auto 0; background: white; }
+    .commit-title { font-size: 14px; font-weight: 700; }
+    .commit-meta { color: var(--git-muted); font-size: 12px; margin-top: 5px; }
+    code { color: #a33b27; background: #fff1ed; padding: 3px 6px; border-radius: 5px; font-size: 12px; }
+    .hash { color: var(--git-muted); font: 12px ui-monospace, monospace; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat { padding: 17px; background: #fafbfc; border: 1px solid var(--git-border); border-radius: 12px; }
+    .stat-number { font-size: 27px; font-weight: 800; letter-spacing: -1px; }
+    .stat-label { color: var(--git-muted); font-size: 12px; margin-top: 5px; }
+    .tip { margin-top: 16px; padding: 15px; border-radius: 10px; background: #fff7ed; color: #854d0e; font-size: 13px; line-height: 1.55; }
+    .tip strong { display: block; margin-bottom: 4px; }
+    footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 30px; color: #8a929d; font-size: 12px; display: flex; justify-content: space-between; gap: 12px; }
+    @media (max-width: 760px) {
+      header { padding: 15px 20px; }
+      .top-label { display: none; }
+      main { padding-top: 38px; }
+      .grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">⌘</div>
+      <span>Git<span style="color:#f05032">.</span>Lab</span>
+    </div>
+    <div class="top-label">CONTROL DE VERSIONES ·HTML</div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Tu proyecto, bajo control</div>
+    <h1>Versioná tus ideas.<br><span style="color:#f05032">Sin perder el rumbo.</span></h1>
+    <p class="intro">
+      Git registra los cambios de tu código, permite experimentar con ramas y facilita
+      colaborar sin pisar el trabajo de los demás. Esta página es una muestra visual
+      independiente para probar commits y diferencias entre versiones.
+    </p>
+    <div class="actions">
+      <a class="button primary" href="#historial">↗ Ver historial</a>
+      <a class="button secondary" href="#flujo">⌘ Explorar el flujo</a>
+    </div>
+
+    <section class="grid">
+      <article class="card" id="historial">
+        <div class="card-heading">
+          <h2>Historial de commits</h2>
+          <span class="pill">● Sincronizado</span>
+        </div>
+        <div class="branch">⑂ <span>Rama actual:</span> <strong>main</strong></div>
+        <div class="commit-list">
+          <div class="commit">
+            <div class="dot"></div>
+            <div>
+              <div class="commit-title">feat: crear panel principal</div>
+              <div class="commit-meta">Agrega estructura, tarjetas y navegación</div>
+            </div>
+            <span class="hash">a82f91c</span>
+          </div>
+          <div class="commit">
+            <div class="dot"></div>
+            <div>
+              <div class="commit-title">style: aplicar paleta de Git</div>
+              <div class="commit-meta">Colores, tipografía y diseño responsive</div>
+            </div>
+            <span class="hash">7bc41de</span>
+          </div>
+          <div class="commit">
+            <div class="dot"></div>
+            <div>
+              <div class="commit-title">init: estructura inicial</div>
+              <div class="commit-meta">Crea el documento HTML base</div>
+            </div>
+            <span class="hash">1d09a6b</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="card" id="flujo">
+        <h2>Estado del repositorio</h2>
+        <div class="stats">
+          <div class="stat"><div class="stat-number">03</div><div class="stat-label">Commits</div></div>
+          <div class="stat"><div class="stat-number">01</div><div class="stat-label">Rama activa</div></div>
+          <div class="stat"><div class="stat-number" style="color:#238636">+24</div><div class="stat-label">Líneas agregadas</div></div>
+          <div class="stat"><div class="stat-number" style="color:#cf222e">−02</div><div class="stat-label">Líneas eliminadas</div></div>
+        </div>
+        <div class="tip">
+          <strong>💡 Tip de Git</strong>
+          Usá <code>git status</code> para revisar qué archivos cambiaron antes de crear un commit.
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <span>Git.Lab — Página de prueba para control de versiones</span>
+    <span>Hecho únicamente con HTML y CSS · Sin dependencias</span>
+  </footer>
+</body>
+</html>
