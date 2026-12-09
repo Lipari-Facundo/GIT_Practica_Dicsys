@@ -286,6 +286,57 @@
             grid-template-columns: 1fr;
         }
     }
+    .collaboration-section {
+    margin-top: 20px;
+    }
+
+    .collaboration-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .collaboration-card {
+        padding: 20px;
+        border: 1px solid var(--git-border);
+        border-radius: 12px;
+        background: #fafbfc;
+    }
+
+    .collaboration-icon {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        background: #fff1ed;
+        color: var(--git-orange);
+        border-radius: 9px;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .collaboration-card h3 {
+        font-size: 15px;
+        margin: 13px 0 7px;
+    }
+
+    .collaboration-card p {
+        color: var(--git-muted);
+        font-size: 13px;
+        line-height: 1.5;
+        min-height: 40px;
+    }
+
+    .collaboration-card code {
+        display: inline-block;
+        margin-top: 8px;
+    }
+
+    @media (max-width: 760px) {
+        .collaboration-grid {
+            grid-template-columns: 1fr;
+        }
+    }
   </style>
 </head>
 <body>
@@ -481,6 +532,49 @@
                     <p>reviewer@gitlab.com</p>
                     <span class="user-role">REVIEWER</span>
                 </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="card collaboration-section">
+
+        <div class="card-heading">
+            <h2>Colaboración en equipo</h2>
+            <span class="pill">Git Workflow</span>
+        </div>
+
+        <p class="section-description">
+            Herramientas esenciales para sincronizar y compartir proyectos.
+        </p>
+
+        <div class="collaboration-grid">
+
+            <div class="collaboration-card">
+                <div class="collaboration-icon">↓</div>
+                <h3>Git Clone</h3>
+                <p>Obtener una copia local de un repositorio remoto.</p>
+                <code>git clone URL</code>
+            </div>
+
+            <div class="collaboration-card">
+                <div class="collaboration-icon">↑</div>
+                <h3>Git Push</h3>
+                <p>Enviar los commits locales al repositorio remoto.</p>
+                <code>git push origin develop</code>
+            </div>
+
+            <div class="collaboration-card">
+                <div class="collaboration-icon">↻</div>
+                <h3>Git Pull</h3>
+                <p>Descargar e integrar cambios del repositorio remoto.</p>
+                <code>git pull origin develop</code>
+            </div>
+
+            <div class="collaboration-card">
+                <div class="collaboration-icon">⑂</div>
+                <h3>Pull Request</h3>
+                <p>Proponer cambios para que sean revisados e integrados.</p>
+                <code>Base: develop</code>
             </div>
 
         </div>
