@@ -219,6 +219,73 @@
         font-weight: 700;
         letter-spacing: 1px;
     }
+    .users-section {
+    margin-top: 20px;
+    }
+
+    .users-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .user-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        border: 1px solid var(--git-border);
+        border-radius: 12px;
+        background: #fafbfc;
+    }
+
+    .user-avatar {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+    }
+
+    .admin {
+        background: #ffebe9;
+        color: #cf462d;
+    }
+
+    .developer {
+        background: #ddf4ff;
+        color: #0969da;
+    }
+
+    .reviewer {
+        background: #dafbe1;
+        color: #238636;
+    }
+
+    .user-card h3 {
+        font-size: 14px;
+        margin: 0 0 5px;
+    }
+
+    .user-card p {
+        font-size: 11px;
+        color: var(--git-muted);
+        margin: 0 0 7px;
+    }
+
+    .user-role {
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--git-orange);
+    }
+
+    @media (max-width: 760px) {
+        .users-grid {
+            grid-template-columns: 1fr;
+        }
+    }
   </style>
 </head>
 <body>
@@ -375,6 +442,47 @@
                 <h3>Integrar</h3>
                 <p>Realizá un merge para incorporar los cambios a main.</p>
             </div>
+        </div>
+    </section>
+    <section class="card users-section">
+        <div class="card-heading">
+            <h2>Gestión de usuarios</h2>
+            <span class="pill">3 usuarios activos</span>
+        </div>
+
+        <p class="section-description">
+            Administración de los usuarios que participan en el repositorio.
+        </p>
+
+        <div class="users-grid">
+
+            <div class="user-card">
+                <div class="user-avatar admin">AD</div>
+                <div>
+                    <h3>Administrador</h3>
+                    <p>admin@gitlab.com</p>
+                    <span class="user-role">ADMIN</span>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <div class="user-avatar developer">DV</div>
+                <div>
+                    <h3>Desarrollador</h3>
+                    <p>developer@gitlab.com</p>
+                    <span class="user-role">DEVELOPER</span>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <div class="user-avatar reviewer">RV</div>
+                <div>
+                    <h3>Revisor</h3>
+                    <p>reviewer@gitlab.com</p>
+                    <span class="user-role">REVIEWER</span>
+                </div>
+            </div>
+
         </div>
     </section>
   </main>
