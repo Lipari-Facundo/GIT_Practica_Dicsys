@@ -95,6 +95,68 @@
       .grid { grid-template-columns: 1fr; }
       footer { flex-direction: column; }
     }
+    .status-section {
+    margin-top: 20px;
+    }
+
+    .section-description {
+        color: var(--git-muted);
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .status-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .status-item {
+        padding: 18px;
+        border: 1px solid var(--git-border);
+        border-radius: 10px;
+        background: #fafbfc;
+    }
+
+    .status-item h3 {
+        font-size: 15px;
+        margin: 12px 0 6px;
+    }
+
+    .status-item p {
+        color: var(--git-muted);
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .status-label {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .untracked {
+        background: #fff1ed;
+        color: #cf462d;
+    }
+
+    .modified {
+        background: #fff8c5;
+        color: #9a6700;
+    }
+
+    .staged {
+        background: #ddf4ff;
+        color: #0969da;
+    }
+
+    .committed {
+        background: #dafbe1;
+        color: #238636;
+    }
   </style>
 </head>
 <body>
@@ -184,6 +246,38 @@
         <div class="command-item">
             <code>git merge</code>
             <p>Integra los cambios de otra rama.</p>
+        </div>
+    </section>
+        <section class="card status-section">
+        <h2>Estados de archivos en Git</h2>
+        <p class="section-description">
+            Conocé las etapas por las que pasa un archivo dentro de Git.
+        </p>
+
+        <div class="status-grid">
+            <div class="status-item">
+                <span class="status-label untracked">Untracked</span>
+                <h3>Sin seguimiento</h3>
+                <p>Git detecta un archivo nuevo que todavía no está agregado.</p>
+            </div>
+
+            <div class="status-item">
+                <span class="status-label modified">Modified</span>
+                <h3>Modificado</h3>
+                <p>Un archivo existente tiene cambios que todavía no fueron preparados.</p>
+            </div>
+
+            <div class="status-item">
+                <span class="status-label staged">Staged</span>
+                <h3>Preparado</h3>
+                <p>Los cambios fueron agregados al área de preparación.</p>
+            </div>
+
+            <div class="status-item">
+                <span class="status-label committed">Committed</span>
+                <h3>Confirmado</h3>
+                <p>Los cambios quedaron guardados en el historial.</p>
+            </div>
         </div>
     </section>
   </main>
